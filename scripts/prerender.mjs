@@ -1,11 +1,12 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const entryUrl = pathToFileURL(resolve(import.meta.dirname, '../.ssr/entry-server.js')).href;
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const entryUrl = pathToFileURL(resolve(scriptDir, '../.ssr/entry-server.js')).href;
 const { render } = await import(entryUrl);
 
-const htmlPath = resolve(import.meta.dirname, '../dist/index.html');
+const htmlPath = resolve(scriptDir, '../dist/index.html');
 const template = await readFile(htmlPath, 'utf8');
 
 if (!template.includes('<!--app-html-->')) {
