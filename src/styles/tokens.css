@@ -1,0 +1,192 @@
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/geist.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Brand & semantic palette (warm neutral ground + APUDEV navy/amber/teal) */
+  --color-paper: oklch(98% 0.008 85);
+  --color-paper-2: oklch(95.2% 0.012 85);
+  --color-paper-3: oklch(91.8% 0.015 84);
+  --color-surface: oklch(99.3% 0.005 85);
+  --color-logo-plate: oklch(99.4% 0.004 85);
+
+  --color-ink: oklch(22.5% 0.032 258);
+  --color-ink-2: oklch(39% 0.032 258);
+  --color-muted: oklch(48% 0.028 258);
+
+  --color-rule: oklch(86.5% 0.016 84);
+  --color-edge: oklch(54% 0.024 256);
+
+  --color-navy: oklch(31.5% 0.115 260);
+  --color-action: oklch(31.5% 0.115 260);
+  --color-action-hover: oklch(26% 0.105 260);
+  --color-action-ink: oklch(98.5% 0.006 85);
+  --color-selected: oklch(91.5% 0.034 258);
+
+  --color-accent: oklch(76.5% 0.165 78);
+  --color-accent-ink: oklch(22.5% 0.032 258);
+  --color-teal: oklch(49.5% 0.095 178);
+  --color-teal-ink: oklch(98.5% 0.006 85);
+
+  --color-focus: oklch(48% 0.145 248);
+  --color-error: oklch(50% 0.18 27);
+  --color-success: oklch(49.5% 0.095 178);
+
+  /* Closing contact band */
+  --color-band-navy: oklch(30% 0.112 260);
+  --color-on-navy: oklch(98.2% 0.006 85);
+  --color-on-navy-muted: oklch(88% 0.028 255);
+  --color-on-navy-btn: oklch(98.5% 0.006 85);
+  --color-on-navy-btn-hover: oklch(92.5% 0.025 256);
+  --color-on-navy-btn-ink: oklch(28% 0.105 260);
+
+  /* Semantic tags (contrast >= 7:1) */
+  --tag-teal-bg: oklch(93.5% 0.042 176);
+  --tag-teal-ink: oklch(33% 0.072 178);
+  --tag-blue-bg: oklch(92.5% 0.038 256);
+  --tag-blue-ink: oklch(31% 0.095 258);
+  --tag-gold-bg: oklch(94.5% 0.062 84);
+  --tag-gold-ink: oklch(38% 0.095 68);
+  --tag-lavender-bg: oklch(92.8% 0.034 274);
+  --tag-lavender-ink: oklch(33% 0.078 272);
+
+  /* Service icon tints */
+  --icon-indigo-bg: oklch(92% 0.04 264);
+  --icon-indigo-ink: oklch(31.5% 0.11 260);
+  --icon-mint-bg: oklch(93% 0.055 174);
+  --icon-mint-ink: oklch(32% 0.078 178);
+  --icon-blue-bg: oklch(92.5% 0.04 248);
+  --icon-blue-ink: oklch(31% 0.088 248);
+
+  /* Elevation & overlay */
+  --shadow-sm: 0 2px 6px oklch(22% 0.03 258 / 7%);
+  --shadow-md: 0 10px 20px oklch(22% 0.03 258 / 11%);
+  --shadow-dialog: 0 18px 48px oklch(18% 0.04 258 / 24%);
+  --color-backdrop: oklch(18% 0.035 258 / 68%);
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Geist", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+  --display-weight: 700;
+  --tracking-display: -0.03em;
+
+  /* Fluid type scale (Buffer-inspired Utopia steps) */
+  --text-xs: 0.8125rem;
+  --text-sm: clamp(0.875rem, 0.855rem + 0.12vi, 0.96875rem);
+  --text-md: clamp(1rem, 0.9565rem + 0.2174vi, 1.125rem);
+  --text-lead: clamp(1.125rem, 1.04rem + 0.38vi, 1.375rem);
+  --text-title: clamp(1.25rem, 1.16rem + 0.43vi, 1.5rem);
+  --text-section: clamp(2.125rem, 1.75rem + 1.6vi, 3.25rem);
+  --text-display: clamp(2.75rem, 2.25rem + 2.6vi, 4.65rem);
+
+  /* 4px spacing scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+
+  /* Container & section rhythm (Buffer 80rem = 1280px inner measure) */
+  --gutter: clamp(1rem, 0.61rem + 1.95vi, 2.25rem);
+  --container: calc(80rem + var(--gutter) * 2);
+  --gap-columns: var(--space-xl);
+  --section-gap-s: clamp(4rem, 3.14rem + 4.3vi, 6.75rem);
+  --section-gap: clamp(4.5rem, 3.5rem + 4.8vi, 7.5rem);
+  --header-height: 80px;
+
+  /* Radii: one per nesting level */
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+
+  /* Motion (MOTION 1: crisp functional transitions) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 140ms;
+  --dur-short: 200ms;
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-paper: oklch(21.5% 0.028 255);
+  --color-paper-2: oklch(25.5% 0.032 255);
+  --color-paper-3: oklch(30.5% 0.038 255);
+  --color-surface: oklch(27% 0.034 255);
+  --color-logo-plate: oklch(97.5% 0.006 85);
+
+  --color-ink: oklch(95.5% 0.008 85);
+  --color-ink-2: oklch(84.5% 0.02 252);
+  --color-muted: oklch(73.5% 0.024 252);
+
+  --color-rule: oklch(36% 0.034 254);
+  --color-edge: oklch(64% 0.034 254);
+
+  --color-navy: oklch(86.5% 0.068 256);
+  --color-action: oklch(86.5% 0.068 256);
+  --color-action-hover: oklch(91% 0.055 256);
+  --color-action-ink: oklch(24% 0.078 260);
+  --color-selected: oklch(35% 0.058 256);
+
+  --color-accent: oklch(78% 0.16 78);
+  --color-accent-ink: oklch(22% 0.03 258);
+  --color-teal: oklch(70% 0.11 176);
+  --color-teal-ink: oklch(20% 0.04 180);
+
+  --color-focus: oklch(78% 0.12 248);
+
+  --color-band-navy: oklch(25% 0.072 258);
+  --color-on-navy: oklch(96.5% 0.008 85);
+  --color-on-navy-muted: oklch(86% 0.025 254);
+  --color-on-navy-btn: oklch(95.5% 0.008 85);
+  --color-on-navy-btn-hover: oklch(89% 0.032 256);
+  --color-on-navy-btn-ink: oklch(24% 0.085 260);
+
+  --tag-teal-bg: oklch(31% 0.056 178);
+  --tag-teal-ink: oklch(90% 0.06 174);
+  --tag-blue-bg: oklch(31% 0.068 256);
+  --tag-blue-ink: oklch(90% 0.055 255);
+  --tag-gold-bg: oklch(33% 0.065 76);
+  --tag-gold-ink: oklch(91% 0.075 82);
+  --tag-lavender-bg: oklch(32% 0.06 274);
+  --tag-lavender-ink: oklch(90% 0.05 272);
+
+  --icon-indigo-bg: oklch(32% 0.068 262);
+  --icon-indigo-ink: oklch(88% 0.065 260);
+  --icon-mint-bg: oklch(31% 0.06 176);
+  --icon-mint-ink: oklch(89% 0.068 174);
+  --icon-blue-bg: oklch(31% 0.064 248);
+  --icon-blue-ink: oklch(89% 0.062 248);
+
+  --shadow-sm: 0 2px 6px oklch(8% 0.02 258 / 28%);
+  --shadow-md: 0 10px 22px oklch(8% 0.02 258 / 38%);
+  --shadow-dialog: 0 20px 52px oklch(6% 0.02 258 / 55%);
+  --color-backdrop: oklch(10% 0.025 258 / 76%);
+}
+
+@media (max-width: 700px) {
+  :root {
+    --header-height: 112px;
+    --gap-columns: var(--space-md);
+  }
+}

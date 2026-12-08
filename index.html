@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f4">
+  <meta name="description" content="Panduan aplikasi Al-Azhar Peduli Umat. Pelajari cara mengajukan tiket di Halo APU, mencatat donasi Satu Hati, dan mengelola aset di AMANA.">
+  <title>APUDEV | Panduan Aplikasi Al-Azhar Peduli Umat</title>
+  <link rel="icon" href="assets/favicon.png">
+  <script>
+    try {
+      if (localStorage.getItem('apudev-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = '#111b2a';
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="root"><!--app-html--></div>
+  <script type="module" src="/src/main-home.jsx"></script>
+</body>
+</html>

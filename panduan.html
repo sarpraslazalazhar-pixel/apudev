@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f4">
+  <meta name="description" content="Indeks panduan dan dokumentasi aplikasi APUDEV untuk amil, operator, dan pengelola aset Al-Azhar Peduli Umat.">
+  <title>Semua Panduan | APUDEV</title>
+  <link rel="icon" href="assets/favicon.png">
+  <script>
+    try {
+      if (localStorage.getItem('apudev-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = '#111b2a';
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body class="docs">
+  <div id="root">
+    <noscript>
+      <main class="container docs-main" id="utama">
+        Aktifkan JavaScript untuk membaca indeks dan panduan aplikasi. <a href="index.html#aplikasi">Kembali ke daftar aplikasi</a>.
+      </main>
+    </noscript>
+  </div>
+  <script type="module" src="/src/main-panduan.jsx"></script>
+</body>
+</html>
